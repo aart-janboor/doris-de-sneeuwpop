@@ -1,0 +1,213 @@
+// "Doris de sneeuwpop" - bedacht door Roos
+const shadow = (x, kind = 'day') => `<ellipse cx="${x - 40}" cy="632" rx="230" ry="20" fill="${LAND[kind][2]}"/>`;
+const room = (wall = '#F7E6D6', floor = '#EBD5BD') => `<rect width="1100" height="720" fill="${wall}"/>` + fx(`<path d="M-40 470 H1140 V780 H-40Z" fill="${floor}" ${ST}/>`) + `<path d="M0 461 H1100" stroke="#fff" stroke-width="12" opacity=".75"/>`;
+const T = (x, y, size, txt, fill = '#B5566A', extra = '', cls = '') => `<text class="svgt ${cls}" x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" ${extra}>${txt}</text>`;
+const spark = (x, y, s = 1, d = 0) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="tw" style="animation-delay:-${d}s" d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3Z" fill="#F6D98A"/></g>`;
+const win = (x, y, kind = 'day') => fx(`<rect x="${x}" y="${y}" width="210" height="180" fill="${SKY[kind]}"/><path d="M${x} ${y + 130} q105 -34 210 0 v50 h-210Z" fill="#fff"/><polygon points="${x + 150},${y + 122} ${x + 168},${y + 62} ${x + 186},${y + 122}" fill="#9CC3AE"/><rect x="${x}" y="${y}" width="210" height="180" fill="none" stroke="#fff" stroke-width="12"/><path d="M${x + 105} ${y} v180 M${x} ${y + 90} h210" stroke="#fff" stroke-width="7"/><rect x="${x - 14}" y="${y + 178}" width="238" height="14" rx="5" fill="#fff" ${ST}/>`);
+const garden = (kind, o = {}) => outdoor(kind, house(0, { glow: kind !== 'day' }) + tree(430, 442, .8) + tree(1075, 450, 1), o);
+const COL = { coat: ['#8FB4DC', '#EBA9C0'], hat: ['#B9A2DB', '#F2CE6B'], scarf: ['#E0736F', '#8FC2A0'], mit: ['#F3B27A', '#8CC9C4'] };
+
+const SCENES = [
+{ // 0 kaft
+  alt: 'Lily knuffelt sneeuwpop Doris in de sneeuw',
+  svg: outdoor('eve', tree(1010, 446, 1.2) + tree(1085, 452, .9), { stars: 14 }) + snowballs([[948, 652, 24], [996, 654, 22], [972, 620, 21]], 'eve') + shadow(760, 'eve') +
+    `<g class="tap dz">${doris(760, 638, 1, { eyes: 'blink' })}</g>` + lily(600, 592, 1, { aR: [690, 452] }) + robin(912, 286) + flakes(40, 3),
+  html: `<h1 class="title">Doris de<br>sneeuwpop</h1><p class="sub">Een verhaal van Roos</p><p class="txt">Veeg naar links om te beginnen <svg class="arrow" viewBox="0 0 40 20" style="width:1.4em;vertical-align:-.1em" aria-hidden="true"><path d="M2 10h32M26 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>`,
+  init(sc) { on(sc, '.dz', el => { wave(sc); burst(sc, 760, 250); pling(2); }); }
+},
+{ // 1 sneeuwballen
+  alt: 'Lily rolt drie sneeuwballen in de tuin',
+  svg: garden('day') + bumps('M120 706 q34 -16 68 0 M880 700 q26 -12 52 0') +
+    [[790, 522, 116, -70, 20], [790, 372, 84, 150, 214], [790, 254, 60, 240, 368]].map((b, i) => `<g class="ball tap mv" style="transform:translate(${b[3]}px,${b[4]}px)">${fx(`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="#fff" ${ST}/>`)}</g>`).join('') +
+    lily(540, 600, .9, { eyes: 'open', aR: [672, 470] }) + robin(215, 184) + ring(720, 542, 60) + flakes(34, 5),
+  text: 'Het sneeuwde! Lily rolde drie grote sneeuwballen. Eén… twee… drie! Help jij ze op elkaar te zetten?',
+  init(sc) { let n = 0; const b = sc.querySelectorAll('.ball'); on(sc, '.ball', () => { if (n > 2) return; b[n].style.transform = 'translate(0px,0px)'; pling(n); n++; if (n === 3) setTimeout(() => { burst(sc, 790, 300, 14); chord(); }, 600); }); }
+},
+{ // 2 gezicht
+  alt: 'Lily geeft de sneeuwpop een gezicht',
+  svg: garden('day') + shadow(790) + `<g class="tap dz">${doris(790, 638, 1, { parts: true })}</g>` + lily(560, 600, .95, { eyes: 'open', aR: [684, 440] }) + robin(430, 316) + ring(790, 254, 70) + flakes(34, 8),
+  text: 'Lily gaf de sneeuwpop twee oogjes, een wortelneus, een lachende mond, knoopjes en twee takken als armen. ‘Jij heet Doris,’ zei Lily.',
+  init(sc) { let n = 0; on(sc, '.dz', () => { const p = sc.querySelector(`.part[data-p="${n}"]`); if (!p) { burst(sc, 790, 254); return; } p.classList.remove('hid'); p.classList.add('pop'); pling(n); n++; if (n === 5) setTimeout(() => { burst(sc, 790, 254, 14); chord(); }, 400); }); }
+},
+{ // 3 knuffel
+  alt: 'Lily knuffelt Doris en Doris lacht terug',
+  svg: garden('day') + snowballs([[948, 652, 24], [996, 654, 22], [972, 620, 21], [1052, 628, 15]]) + shadow(760) + spark(650, 190, 1.3, .3) + spark(868, 176, 1, 1.1) + spark(905, 420, 1.2, 1.7) + spark(690, 120, .9, .8) +
+    `<g class="tap dz">${doris(760, 638, 1, { eyes: 'blink' })}</g>` + lily(600, 592, 1, { aR: [690, 452] }) + robin(912, 286) + ring(760, 254, 70) + flakes(34, 13),
+  text: 'Lily gaf Doris een dikke, warme knuffel. ‘Jij bent de liefste sneeuwpop van de hele wereld!’ fluisterde ze. En toen… lachte Doris terug!',
+  init(sc) { on(sc, '.dz', () => { wave(sc); sc.querySelector('.cheeks').classList.remove('hid'); burst(sc, 760, 250, 14); chord(); }); }
+},
+{ // 4 binnen
+  alt: 'Lily kijkt binnen bij de kerstboom door het raam naar Doris',
+  svg: room() + `<clipPath id="wclip"><rect x="600" y="120" width="320" height="280"/></clipPath><g clip-path="url(#wclip)"><rect x="600" y="120" width="320" height="280" fill="url(#skn)"/><path d="M600 345 Q760 312 920 338 V400 H600Z" fill="#DEE4F1"/>` +
+    `<g class="shiver tap mini">${doris(770, 396, .42, { cold: true, mouth: 'wavy' })}</g>${robin(885, 344, .7)}${flakes(30, 21)}<g class="brr hid">${T(690, 200, 44, 'Brrr!', '#fff')}</g></g>` +
+    fx(`<rect x="600" y="120" width="320" height="280" fill="none" stroke="#fff" stroke-width="14"/><path d="M760 120 V400 M600 260 H920" stroke="#fff" stroke-width="8"/><rect x="582" y="398" width="356" height="18" rx="6" fill="#fff" ${ST}/>` +
+      `<path d="M570 100 H640 Q600 250 628 420 H570Z" fill="#E9B7B4" ${ST}/><path d="M950 100 H880 Q920 250 892 420 H950Z" fill="#E9B7B4" ${ST}/><rect x="556" y="92" width="408" height="14" rx="7" fill="${WOOD}"/>`) +
+    `<g class="xmas tap lights">${tree(210, 470, 2.1, { snow: false, col: '#8DBBA2' })}<path transform="translate(210 152) scale(2)" d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3Z" fill="#F2CE6B" ${ST}/>` +
+    [[150, 450], [215, 438], [275, 452], [182, 398], [242, 384], [168, 352], [232, 342], [205, 300], [188, 258], [226, 250], [210, 206]].map((p, i) => `<circle class="bulb" style="animation-delay:-${i * .13}s" cx="${p[0]}" cy="${p[1]}" r="10" fill="${['#E0736F', '#F2CE6B', '#8FB4DC', '#EBA9C0'][i % 4]}" ${ST}/>`).join('') + `</g>` +
+    fx(`<rect x="170" y="508" width="80" height="50" rx="6" fill="#B77B86" ${ST}/>`) +
+    lily(1005, 650, 1, { flip: true, eyes: 'open', mouth: 'o', aR: [672, 462], hold: `<rect x="664" y="430" width="28" height="30" rx="5" fill="#fff" ${ST}/><path d="M671 424 q5 -8 0 -15 M684 424 q5 -8 0 -15" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>` }) + ring(210, 330, 60) + ring(770, 330, 50),
+  text: '’s Avonds zat Lily lekker warm binnen, met een beker chocolademelk. Ze keek uit het raam. Maar… wat zag ze daar?', tstyle: 'top:79%;left:27%;width:52%',
+  init(sc) { on(sc, '.xmas', el => { el.classList.toggle('on'); chord(); }); on(sc, '.mini', el => { const b = sc.querySelector('.brr'); b.classList.remove('hid'); again(b, 'pop'); brr(); }); }
+},
+{ // 5 brrr
+  alt: 'Doris bibbert van de kou in de avond',
+  svg: garden('eve', { stars: 10 }) + shadow(790, 'eve') +
+    `<g fill="#fff" opacity=".8" class="smoke"><circle cx="700" cy="262" r="10"/><circle cx="672" cy="244" r="14"/><circle cx="638" cy="226" r="18"/></g>` +
+    `<g class="shiver tap dz">${doris(790, 640, 1.05, { cold: true, mouth: 'wavy' })}</g><g class="brr hid">${T(600, 170, 100, 'BRRR!', '#fff', `stroke="${LINE}" stroke-width="2"`)}</g>` + robin(1075, 296) + ring(790, 250, 70) + flakes(44, 34),
+  text: '‘Brrr-brrr-bibber!’ deed Doris. Wat had Doris het koud! En geen wonder: Doris had helemaal geen kleren aan.',
+  init(sc) { on(sc, '.dz', el => { const b = sc.querySelector('.brr'); b.classList.remove('hid'); again(b, 'pop'); el.classList.add('big'); setTimeout(() => el.classList.remove('big'), 1200); brr(); }); }
+},
+{ // 6 te klein
+  alt: 'Lily geeft Doris haar eigen muts en sjaal, maar die zijn veel te klein',
+  svg: garden('eve', { stars: 10 }) + shadow(790, 'eve') + `<g class="shiver dz">${doris(790, 638, 1, { cold: true, mouth: 'wavy', tiny: true })}</g>` +
+    lily(560, 600, .95, { hat: false, scarf: false, eyes: 'open', mouth: 'o', aR: [684, 440] }) + robin(215, 184) + ring(790, 186, 44) + flakes(40, 55),
+  text: 'Lily rende naar buiten. ‘Hier, mijn muts en mijn sjaal!’ Maar die waren veel te klein voor zo’n dikke sneeuwpop. Plop! Daar vloog de muts er alweer af.',
+  init(sc) { on(sc, '.tinyhat', el => { again(el, 'plop'); tone(300, .12, 'sine', .15); tone(520, .2, 'sine', .15, .1); }); }
+},
+{ // 7 spaarpot
+  alt: 'Lily schudt haar spaarvarken leeg op tafel',
+  svg: room() + fx(`<rect x="150" y="120" width="190" height="150" fill="#fff" ${ST}/><rect x="164" y="134" width="162" height="122" fill="#DCEBF5"/>`) + doris(245, 250, .24) + robin(310, 108, .9) +
+    fx(`<rect x="690" y="452" width="22" height="160" fill="#C9A98B"/><rect x="1030" y="452" width="22" height="160" fill="#C9A98B"/><rect x="650" y="432" width="440" height="24" rx="6" fill="#D9B99B" ${ST}/>`) +
+    `<g class="pig tap">` + fx(`<rect x="800" y="404" width="24" height="28" rx="6" fill="#EBA9B9" ${ST}/><rect x="900" y="404" width="24" height="28" rx="6" fill="#EBA9B9" ${ST}/><path d="M970 336 q22 -10 18 10 q-4 14 -16 4" fill="none" stroke="#EBA9B9" stroke-width="6" stroke-linecap="round"/>` +
+      `<ellipse cx="860" cy="340" rx="112" ry="82" fill="#F2B8C6" ${ST}/><polygon points="792,282 806,244 832,274" fill="#EBA9B9" ${ST}/><ellipse cx="754" cy="350" rx="26" ry="22" fill="#F7CAD4" ${ST}/><circle cx="746" cy="350" r="3.5" fill="${INK}"/><circle cx="760" cy="350" r="3.5" fill="${INK}"/><circle cx="796" cy="318" r="5.5" fill="${INK}"/><rect x="842" y="264" width="46" height="8" rx="4" fill="${INK}"/>`) + `</g>` +
+    `<g class="c hid">${fx(coin(725, 411, 20))}</g><g class="c hid">${fx(coin(680, 412, 20))}</g><g class="c hid">${fx(coin(1010, 411, 20))}</g>` +
+    lily(585, 650, .95, { eyes: 'open', aR: [672, 470] }) + ring(860, 340, 80),
+  text: '‘Ik koop warme kleren voor jou!’ zei Lily. Ze schudde haar spaarpot leeg. Rinkel-de-kinkel… Eén, twee, drie muntjes. Dat was lang niet genoeg.',
+  init(sc) { let n = 0; const c = sc.querySelectorAll('.c'); on(sc, '.pig', el => { again(el, 'shake'); if (n < 3) { c[n].classList.remove('hid'); c[n].classList.add('drop'); pling(n + 3); n++; } }); }
+},
+{ // 8 kerstballen poetsen
+  alt: 'Lily poetst kerstballen aan een slinger',
+  svg: room('#E3EEE8') + win(130, 120) + `<path d="M520 210 Q790 310 1070 210" stroke="#8DBBA2" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+    [[590, 232], [690, 253], [790, 260], [890, 253], [990, 234]].map((p, i) => `<g class="bb tap" data-c="${['#E0736F', '#F2CE6B', '#8FB4DC', '#EBA9C0', '#B9A2DB'][i]}" data-x="${p[0]}" data-y="${p[1] + 82}"><path d="M${p[0]} ${p[1]} v40" stroke="${LINE}" stroke-width="2"/>` + fx(`<rect x="${p[0] - 9}" y="${p[1] + 36}" width="18" height="14" rx="3" fill="#F2CE6B" ${ST}/><circle class="bf fade" cx="${p[0]}" cy="${p[1] + 82}" r="36" fill="#C9CCD6" ${ST}/>`) + `<ellipse class="sh hid fade" cx="${p[0] - 13}" cy="${p[1] + 68}" rx="8" ry="12" fill="#fff" opacity=".85" transform="rotate(30 ${p[0] - 13} ${p[1] + 68})"/></g>`).join('') +
+    robin(1040, 206) + lily(725, 655, 1, { aR: [668, 356], hold: `<rect x="652" y="326" width="34" height="26" rx="6" fill="#fff" ${ST}/>` }) + reward(930, 612, 2) + ring(590, 314, 48),
+  text: 'Lily ging een kerstbaantje zoeken. Bij buurvrouw Truus mocht ze alle kerstballen poetsen. Poets, poets, poets… tot ze blonken als sterren!',
+  init(sc) { let n = 0; on(sc, '.bb', el => { if (el.dataset.done) { again(el, 'wig'); return; } el.dataset.done = 1; el.querySelector('.bf').style.fill = el.dataset.c; el.querySelector('.sh').classList.remove('hid'); burst(sc, +el.dataset.x, +el.dataset.y, 6); pling(n); n++; if (n === 5) pay(sc); }); }
+},
+{ // 9 kerstmarkt
+  alt: 'Lily sjouwt kerstbomen naar de kraam op de kerstmarkt',
+  svg: outdoor('day', tree(70, 440, .9) + tree(160, 446, .7) + fx(`<rect x="850" y="250" width="10" height="230" fill="${WOOD}"/><rect x="1060" y="250" width="10" height="230" fill="${WOOD}"/>` +
+      [0, 1, 2, 3, 4].map(i => `<path d="M${830 + i * 52} 215 h52 v44 a26 14 0 0 1 -52 0Z" fill="${i % 2 ? '#fff' : '#E79A9A'}" ${ST}/>`).join('') + `<rect x="868" y="158" width="184" height="44" rx="8" fill="#FDF3E3" ${ST}/>`) + T(960, 189, 25, 'KERSTBOMEN', INK) + robin(1040, 148)) +
+    bumps('M150 700 q30 -14 60 0 M900 690 q26 -12 52 0') +
+    [[620, 280], [700, 260], [780, 240]].map(([x, dx]) => `<g class="ct tap mv" data-dx="${dx}">${tree(x, 520, 1, { snow: false })}</g>`).join('') +
+    lily(545, 650, .9, { aR: [676, 470] }) + reward(730, 655, 3) + ring(620, 440, 54) + flakes(30, 89),
+  text: 'Op de kerstmarkt hielp Lily met kerstbomen sjouwen. Hup, hup, hup! Pff… wat waren die zwaar.',
+  init(sc) { let n = 0; on(sc, '.ct', el => { if (el.dataset.done) return; el.dataset.done = 1; el.style.transform = `translate(${el.dataset.dx}px,-52px)`; pling(n); n++; if (n === 3) setTimeout(() => pay(sc), 600); }); }
+},
+{ // 10 kerstkaarten
+  alt: 'Lily brengt kerstkaarten rond bij drie huizen',
+  svg: outdoor('day', `<g class="hs">${house(0, { lit: false })}</g><g class="hs">${house(330, { body: '#BFD3E6', roof: '#8C9AC8', door: '#E9A6A0', lit: false, wreath: false })}</g><g class="hs">${house(660, { body: '#F3DDA8', roof: '#C79A7A', door: '#9CB8D6', lit: false })}</g>` + robin(545, 184)) +
+    [372, 702, 1032].map((x, i) => `<g class="mb tap" data-i="${i}"><rect class="card hid" x="${x - 15}" y="394" width="30" height="21" rx="2" fill="#fff" ${ST}/><g class="bx">` + fx(`<rect x="${x - 4}" y="452" width="8" height="52" fill="${WOOD}"/><rect x="${x - 27}" y="426" width="54" height="32" rx="9" fill="#E0736F" ${ST}/><path d="M${x - 14} 438 h28" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`) + `</g></g>`).join('') +
+    lily(600, 655, .95, { aR: [678, 452], hold: `<rect x="668" y="420" width="32" height="22" rx="2" fill="#fff" ${ST}/><rect x="689" y="424" width="7" height="8" fill="#E0736F"/>` }) + reward(900, 625, 2) + ring(372, 440, 44) + flakes(30, 144),
+  text: 'En Lily bracht kerstkaarten rond, in de hele straat. Klep! zei de ene brievenbus. Klep! zei de andere.', tstyle: 'top:72%',
+  init(sc) { let n = 0; const hs = sc.querySelectorAll('.hs'); on(sc, '.mb', el => { if (el.dataset.done) { again(el.querySelector('.bx'), 'hop'); return; } el.dataset.done = 1; const c = el.querySelector('.card'); c.classList.remove('hid'); c.classList.add('drop'); setTimeout(() => { c.classList.add('hid'); again(el.querySelector('.bx'), 'hop'); tone(180, .08, 'square', .08); hs[+el.dataset.i].querySelector('.win').style.fill = '#FBE3A4'; }, 600); pling(n); n++; if (n === 3) setTimeout(() => pay(sc), 900); }); }
+},
+{ // 11 tellen
+  alt: 'Tien muntjes op tafel om te tellen',
+  svg: room() + win(130, 110) + fx(`<rect x="545" y="480" width="22" height="130" fill="#C9A98B"/><rect x="925" y="480" width="22" height="130" fill="#C9A98B"/><rect x="520" y="300" width="450" height="190" rx="16" fill="#E3C7A8" ${ST}/>`) +
+    Array.from({ length: 10 }, (_, i) => { const x = 575 + (i % 5) * 85, y = i < 5 ? 355 : 435; return `<g class="cn tap">${fx(`<circle class="cf fade" cx="${x}" cy="${y}" r="31" fill="#EBDDB4" ${ST}/><circle cx="${x}" cy="${y}" r="21" fill="none" stroke="#D9A93F" stroke-width="2.5"/>`)}${T(x, y + 11, 30, '', '#8A5A1E', '', 'num')}</g>`; }).join('') +
+    T(745, 255, 120, '0', '#B5566A', '', 'cnt') + robin(545, 290, .9) + lily(1035, 650, .9, { flip: true }) + ring(575, 355, 44),
+  text: 'Thuis legde Lily al haar muntjes op tafel. Tel je mee? Tik ze één voor één aan.',
+  init(sc) { let n = 0; on(sc, '.cn', el => { if (el.dataset.done) return; el.dataset.done = 1; n++; el.querySelector('.cf').style.fill = '#F2CE6B'; el.querySelector('.num').textContent = n; again(el, 'hop'); const c = sc.querySelector('.cnt'); c.textContent = n === 10 ? '10!' : n; pling(n - 1); if (n === 10) setTimeout(() => { burst(sc, 745, 215, 16); chord(); }, 300); }); }
+},
+{ // 12 naar de winkel
+  alt: 'Lily rent door de sneeuw naar de winkel van meneer Wim',
+  svg: outdoor('eve', `<circle class="lglow hid fade" cx="560" cy="234" r="95" fill="url(#gl)"/>` + fx(`<rect x="556" y="250" width="8" height="220" fill="${LINE}"/>`) + `<g class="lamp tap">${fx(`<rect class="lf fade" x="543" y="212" width="34" height="42" rx="7" fill="#DDE4F1" ${ST}/><path d="M538 212 h44 l-8 -14 h-28Z" fill="${LINE}"/>`)}<circle cx="560" cy="234" r="40" fill="transparent"/></g>` +
+      fx(`<rect x="620" y="170" width="440" height="310" fill="#E8D5E0" ${ST}/><rect x="604" y="150" width="472" height="26" rx="6" fill="#B77B86" ${ST}/><rect x="668" y="188" width="344" height="46" rx="8" fill="#FDF3E3" ${ST}/>` +
+        [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${640 + i * 50} 244 h50 v22 a25 12 0 0 1 -50 0Z" fill="${i % 2 ? '#fff' : '#9CB8D6'}" ${ST}/>`).join('') +
+        `<rect x="650" y="296" width="212" height="150" rx="4" fill="#FBE3A4" ${ST}/><rect x="900" y="296" width="110" height="190" fill="#FBE3A4" ${ST}/>`) + T(840, 221, 27, 'WIM’S WINTERWINKEL', INK) +
+      item('coat', '#8FB4DC', 712, 376, .72) + item('hat', '#B9A2DB', 806, 348, .55) + item('scarf', '#E0736F', 806, 406, .5) +
+      `<g class="door tap" style="transform-origin:900px 390px">${fx(`<rect x="900" y="296" width="110" height="190" fill="#9CB8D6" ${ST}/><rect x="918" y="314" width="74" height="70" rx="4" fill="#DCEBF5" ${ST}/><circle cx="996" cy="404" r="5" fill="#F2CE6B"/>`)}</g><g class="bell">${fx(`<path d="M946 290 q9 -22 18 0Z" fill="#F2CE6B" ${ST}/>`)}</g>` + robin(1030, 138), { stars: 10 }) +
+    bumps('M150 700 q30 -14 60 0 M930 690 q26 -12 52 0', 'eve') + `<g class="walk">${lily(600, 655, .95, { aR: [688, 468] })}</g>` + ring(955, 380, 50) + flakes(40, 233),
+  text: 'Met tien muntjes in haar zak rende Lily door de sneeuw. Helemaal naar de winkel van meneer Wim. Ting-a-ling! deed de bel.',
+  init(sc) { on(sc, '.door', el => { el.classList.toggle('open'); again(sc.querySelector('.bell'), 'shake'); tone(1320, .3, 'triangle', .1); tone(1760, .3, 'triangle', .1, .15); tone(1320, .4, 'triangle', .1, .3); }); on(sc, '.lamp', el => { sc.querySelector('.lglow').classList.toggle('hid'); const f = el.querySelector('.lf'); f.style.fill = f.style.fill ? '' : '#FBE3A4'; pling(4); }); }
+},
+{ // 13 in de winkel
+  alt: 'De winkel vol warme kleren, met een mandje',
+  svg: room('#E4EDF2', '#EAD9C4') + fx(`<rect x="40" y="84" width="1020" height="356" fill="#F6F2EA" ${ST}/><rect x="40" y="236" width="1020" height="14" fill="#D9B99B" ${ST}/><rect x="40" y="426" width="1020" height="14" fill="#D9B99B" ${ST}/>`) +
+    [['hat', 0, 120, 198], ['hat', 1, 250, 198], ['teddy', 0, 395, 180, .88], ['scarf', 0, 535, 184], ['scarf', 1, 675, 184], ['globe', 0, 815, 186, .82], ['brolly', 0, 985, 176, .95],
+     ['coat', 0, 130, 362], ['coat', 1, 290, 362], ['mit', 0, 455, 398], ['mit', 1, 600, 398], ['boots', 0, 770, 380, .9], ['teddy', 0, 0, 0, 0]].filter(a => a[4] !== 0).map(([k, i, x, y, s = 1]) =>
+      `<g class="it tap" data-k="${COL[k] ? k : ''}" data-c="${COL[k] ? COL[k][i] : ''}">${item(k, COL[k] ? COL[k][i] : '', x, y, s)}<circle cx="${x}" cy="${y}" r="62" fill="transparent"/></g>`).join('') + robin(905, 222) +
+    fx(`<path d="M772 566 Q850 470 928 566" fill="none" stroke="${WOOD}" stroke-width="9"/><path d="M738 560 H962 L942 672 H758Z" fill="#D9B99B" ${ST}/>`) +
+    `<g class="slot hid" data-k="coat">${item('coat', 'var(--coat)', 792, 548, .62)}</g><g class="slot hid" data-k="hat">${item('hat', 'var(--hat)', 852, 546, .6)}</g><g class="slot hid" data-k="scarf">${item('scarf', 'var(--scarf)', 902, 560, .6)}</g><g class="slot hid" data-k="mit">${item('mit', 'var(--mit)', 936, 572, .5)}</g>` +
+    fx(`<path d="M744 592 H956 L942 672 H758Z" fill="#E3C7A8" ${ST}/><path d="M750 618 H950 M755 644 H946 M800 592 V672 M850 592 V672 M900 592 V672" stroke="${WOOD}" stroke-width="2" fill="none"/>`) +
+    `<g class="alles hid">${T(850, 706, 27, 'Alles zit in het mandje!')}</g>` + lily(630, 692, .85, { eyes: 'open', aR: [684, 468] }) + ring(130, 362, 60),
+  text: 'Wat een mooie winkel! Wat heeft Doris nodig? Een jas, een muts, een sjaal en wanten. Kies jij ze uit? Tik ze in het mandje!', tstyle: 'top:70%',
+  init(sc) { const got = {}; on(sc, '.it', el => { const k = el.dataset.k; if (!k) { again(el, 'wig'); tone(220, .1, 'sine', .08); return; } sc.querySelectorAll(`.it[data-k="${k}"]`).forEach(o => o.classList.toggle('picked', o === el)); document.documentElement.style.setProperty('--' + k, el.dataset.c); const s = sc.querySelector(`.slot[data-k="${k}"]`); s.classList.remove('hid'); again(s.firstElementChild.firstElementChild, 'pop'); pling(Object.keys(got).length); got[k] = 1; if (Object.keys(got).length === 4 && !got.done) { got.done = 1; sc.querySelector('.alles').classList.remove('hid'); burst(sc, 850, 540, 14); chord(); } }); }
+},
+{ // 14 kassa
+  alt: 'Lily bij de kassa van meneer Wim',
+  svg: room('#E4EDF2', '#EAD9C4') + fx(`<rect x="40" y="84" width="1020" height="130" fill="#F6F2EA" ${ST}/><rect x="40" y="204" width="1020" height="14" fill="#D9B99B" ${ST}/>`) + item('hat', '#F2CE6B', 130, 172, .8) + item('teddy', '', 290, 160, .75) + item('globe', '', 470, 162, .7) + item('boots', '', 1000, 164, .75) + robin(600, 190) +
+    `<g class="wim tap">` + at(800, 430, 1, fx(`<path d="M60 -104 L108 -150" stroke="#B9C9E0" stroke-width="26" stroke-linecap="round"/><circle cx="110" cy="-152" r="15" fill="#FAD9C0" ${ST}/><path d="M-72 0 L-62 -122 Q0 -152 62 -122 L72 0Z" fill="#B9C9E0" ${ST}/><rect x="-44" y="-112" width="88" height="112" fill="#FDF3E3" ${ST}/><circle cx="0" cy="-186" r="50" fill="#FAD9C0" ${ST}/>` +
+      `<ellipse cx="-48" cy="-192" rx="10" ry="20" fill="#C9CCD6"/><ellipse cx="48" cy="-192" rx="10" ry="20" fill="#C9CCD6"/><circle cx="-18" cy="-192" r="13" fill="#fff" ${ST}/><circle cx="18" cy="-192" r="13" fill="#fff" ${ST}/><path d="M-5 -192 h10" stroke="${LINE}" stroke-width="2"/><circle cx="-18" cy="-192" r="3.5" fill="${INK}"/><circle cx="18" cy="-192" r="3.5" fill="${INK}"/>` +
+      `<path d="M-28 -166 Q-14 -180 0 -168 Q14 -180 28 -166 Q14 -156 0 -162 Q-14 -156 -28 -166Z" fill="#C9CCD6" ${ST}/><path d="M-10 -154 q10 8 20 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`)) + `</g>` +
+    `<g class="gift hid"><g>${item('mit', 'var(--mit)', 912, 226, .85)}${fx(`<path d="M896 262 q16 -18 32 0 q-16 12 -32 0Z" fill="#E0736F" ${ST}/>`)}</g></g>` +
+    fx(`<rect x="640" y="436" width="500" height="240" fill="#D9B99B" ${ST}/><rect x="626" y="418" width="520" height="26" rx="6" fill="#E3C7A8" ${ST}/><path d="M668 418 V346 H742 V418Z" fill="#F3E3CF" ${ST}/>`) + item('hat', 'var(--hat)', 705, 338, .42) +
+    `<g class="reg tap">` + fx(`<rect x="930" y="352" width="124" height="66" rx="8" fill="#C9B4D6" ${ST}/><rect x="948" y="314" width="88" height="40" rx="6" fill="#F6F2EA" ${ST}/><g class="drawer"><rect x="936" y="398" width="112" height="18" rx="4" fill="#B9A2DB" ${ST}/></g>` + [0, 1, 2, 3].map(i => `<circle cx="${954 + i * 26}" cy="376" r="8" fill="#fff" ${ST}/>`).join('')) + T(992, 344, 28, '11', INK) + `</g>` +
+    lily(585, 660, .9, { eyes: 'open', mouth: 'o', aR: [672, 468] }) + ring(800, 244, 70),
+  text: '‘Dat is elf muntjes,’ zei meneer Wim. O jee! Lily had er maar tien. ‘Weet je wat?’ zei meneer Wim. ‘Het is bijna Kerstmis. De wanten krijg je van mij cadeau!’', tcls: 'sm', tstyle: 'top:67%;width:40%',
+  init(sc) { on(sc, '.wim', () => { const g = sc.querySelector('.gift'); g.classList.remove('hid'); again(g.firstElementChild, 'pop'); burst(sc, 912, 226, 14); chord(); }); on(sc, '.reg', el => { el.querySelector('.drawer').classList.toggle('open'); tone(1568, .12, 'square', .06); tone(2093, .4, 'triangle', .1, .1); }); }
+},
+{ // 15 aankleden
+  alt: 'Lily kleedt Doris aan met de nieuwe warme kleren',
+  svg: garden('eve', { stars: 10 }) + shadow(790, 'eve') + `<g class="shiver dz">${doris(790, 638, 1, { wear: 'dress' })}</g>` +
+    ['coat', 'scarf', 'hat', 'mit'].map((k, i) => `<g class="bd tap" data-k="${k}"><circle cx="${590 + i * 124}" cy="78" r="54" fill="#fff" opacity=".92" ${ST}/>${item(k, `var(--${k})`, 590 + i * 124, k === 'coat' ? 80 : k === 'hat' ? 86 : 74, k === 'coat' ? .62 : .7)}</g>`).join('') +
+    lily(560, 600, .95, { aR: [684, 440] }) + robin(215, 184) + ring(590, 78, 60) + flakes(40, 377),
+  text: 'Lily rende terug naar huis. ‘Kijk eens, Doris!’ Eerst de jas. Toen de sjaal. Toen de muts. En als laatste… de wanten. Help jij met aankleden?',
+  init(sc) { let n = 0; on(sc, '.bd', el => { el.classList.add('hid'); sc.querySelectorAll('.cl-' + el.dataset.k).forEach(c => { c.classList.remove('hid'); again(c, 'pop'); }); pling(n); n++; if (n === 4) { sc.querySelector('.dz').classList.remove('shiver'); sc.querySelector('.cheeks').classList.remove('hid'); setTimeout(() => { burst(sc, 790, 250, 16); chord(); }, 400); } }); }
+},
+{ // 16 slot
+  alt: 'Doris, warm aangekleed, geeft Lily een sneeuwknuffel onder de sterren',
+  svg: garden('night', { stars: 24, tapStars: true, moon: true }) + snowballs([[948, 652, 24], [996, 654, 22], [972, 620, 21]], 'night') + shadow(760, 'night') +
+    `<g class="tap dz">${doris(760, 638, 1, { eyes: 'blink', wear: 'all', cheeks: true })}</g>` + lily(600, 592, 1, { aR: [690, 452] }) + robin(1075, 296) + flakes(44, 610),
+  text: '‘Dank je wel, lieve Lily,’ zei Doris. ‘Nu heb ik het heerlijk warm.’ En Doris gaf Lily de dikste, zachtste sneeuwknuffel van de hele wereld. <em>Einde</em>',
+  init(sc) { on(sc, '.dz', () => { wave(sc); burst(sc, 760, 250, 16); chord(); }); let n = 0; on(sc, '.star', (el, e) => { const p = pt(sc, e); burst(sc, p.x, p.y, 6); pling(n++ % 8); }); }
+}];
+
+// ---------- motor ----------
+const book = document.getElementById('book');
+function on(sc, sel, fn) { sc.querySelectorAll(sel).forEach(el => el.addEventListener('click', e => { e.stopPropagation(); sc.classList.add('touched'); fn(el, e); })); }
+function again(el, cls) { el.classList.remove(cls); el.getBoundingClientRect(); el.classList.add(cls); }
+function pt(sc, e) { const svg = sc.querySelector('svg'), r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 1100, y: (e.clientY - r.top) / r.height * 720 }; }
+function wave(sc) { const a = sc.querySelector('.armR'); if (a) again(a, 'wave'); }
+function burst(sc, x, y, n = 10) {
+  const svg = sc.querySelector('svg'), NS = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * 2 * i / n + Math.random(), d = 70 + Math.random() * 90, p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${x} ${y - 13} l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4Z`); p.setAttribute('fill', ['#F6D98A', '#fff', '#F0A0A0', '#9CC3AE'][i % 4]);
+    p.setAttribute('class', 'spk'); p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    svg.appendChild(p); setTimeout(() => p.remove(), 900);
+  }
+}
+function pay(sc) { const r = sc.querySelector('.reward'); r.classList.remove('hid'); again(r.firstElementChild, 'pop'); tone(1568, .1, 'square', .05); tone(2093, .35, 'triangle', .1, .09); }
+let ac;
+function tone(f, d = .18, type = 'sine', v = .12, when = 0) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + when; o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  } catch (e) { }
+}
+const NOTES = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760];
+const pling = (i = 0) => tone(NOTES[i % NOTES.length], .3, 'triangle');
+const chord = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .5, 'triangle', .09, i * .09));
+const brr = () => { for (let i = 0; i < 8; i++) tone(150 + (i % 2) * 40, .07, 'sawtooth', .06, i * .07); };
+
+SCENES.forEach((s, i) => {
+  const pg = document.createElement('section'); pg.className = 'page'; pg.setAttribute('aria-label', i ? 'Bladzijde ' + i : 'Kaft');
+  const svg = s.svg.replace(/fill="(var\([^"]+\))"/g, 'style="fill:$1"');
+  pg.innerHTML = `<div class="scene"><svg viewBox="0 0 1100 720" role="img" aria-label="${s.alt}">${svg}</svg>${s.html || ''}${s.text ? `<p class="txt ${s.tcls || ''}" style="${s.tstyle || ''}">${s.text}</p>` : ''}${i ? `<span class="pn">${i}</span>` : ''}</div>`;
+  book.appendChild(pg); const sc = pg.querySelector('.scene');
+  s.init && s.init(sc);
+  on(sc, '.robin', el => { again(el, 'hop'); tone(2400, .07, 'sine', .08); tone(3000, .07, 'sine', .08, .08); tone(2600, .1, 'sine', .08, .16); });
+});
+const root = document.documentElement; for (const k in COL) root.style.setProperty('--' + k, COL[k][0]);
+
+const pages = [...book.children], prev = document.getElementById('prev'), next = document.getElementById('next');
+let cur = 0;
+const io = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('active', e.isIntersecting); if (e.isIntersecting) { cur = pages.indexOf(e.target); prev.disabled = cur === 0; next.disabled = cur === pages.length - 1; try { history.replaceState(null, '', '#' + cur); } catch (x) { } } }), { root: book, threshold: .6 });
+pages.forEach(p => io.observe(p));
+const go = d => pages[Math.max(0, Math.min(pages.length - 1, cur + d))].scrollIntoView({ behavior: 'smooth', inline: 'start' });
+prev.onclick = () => go(-1); next.onclick = () => go(1);
+addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') go(1); if (e.key === 'ArrowLeft') go(-1); });
+const start = +location.hash.slice(1); if (start > 0 && pages[start]) pages[start].scrollIntoView({ inline: 'start' });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
