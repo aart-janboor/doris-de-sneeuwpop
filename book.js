@@ -207,7 +207,21 @@ function tone(f, d = .18, type = 'sine', v = .12, when = 0) {
 const NOTES = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760];
 const pling = (i = 0) => tone(NOTES[i % NOTES.length], .3, 'triangle');
 const chord = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .5, 'triangle', .09, i * .09));
-const brr = () => { for (let i = 0; i < 8; i++) tone(150 + (i % 2) * 40, .07, 'sawtooth', .06, i * .07); };
+function brr() { // bibberend "brrr": trillende stem, klappertanden en een vlaagje wind
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), trem = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(), env = ac.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(215, t); o.frequency.linearRampToValueAtTime(150, t + .95);
+    f.type = 'lowpass'; f.frequency.value = 700; f.Q.value = 3;
+    trem.gain.value = .5; lfo.type = 'sine'; lfo.frequency.setValueAtTime(21, t); lfo.frequency.linearRampToValueAtTime(27, t + .9); lg.gain.value = .5; lfo.connect(lg).connect(trem.gain);
+    env.gain.setValueAtTime(.0001, t); env.gain.exponentialRampToValueAtTime(.24, t + .07); env.gain.setValueAtTime(.24, t + .7); env.gain.exponentialRampToValueAtTime(.001, t + 1.05);
+    o.connect(f).connect(trem).connect(env).connect(ac.destination); o.start(t); lfo.start(t); o.stop(t + 1.1); lfo.stop(t + 1.1);
+    const len = ac.sampleRate * 1.3, buf = ac.createBuffer(1, len, ac.sampleRate), ch = buf.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    const n = ac.createBufferSource(), bp = ac.createBiquadFilter(), ng = ac.createGain(); n.buffer = buf; bp.type = 'bandpass'; bp.Q.value = 1.2; bp.frequency.setValueAtTime(400, t); bp.frequency.linearRampToValueAtTime(1100, t + .6); bp.frequency.linearRampToValueAtTime(500, t + 1.3);
+    ng.gain.setValueAtTime(.0001, t); ng.gain.exponentialRampToValueAtTime(.07, t + .4); ng.gain.exponentialRampToValueAtTime(.001, t + 1.3); n.connect(bp).connect(ng).connect(ac.destination); n.start(t);
+    for (let i = 0; i < 9; i++) tone(i % 2 ? 2300 : 1700, .022, 'square', .035, .25 + i * .075);
+  } catch (e) { }
+}
 
 SCENES.forEach((s, i) => {
   const pg = document.createElement('section'); pg.className = 'page'; pg.setAttribute('aria-label', i ? 'Bladzijde ' + i : 'Kaft');
