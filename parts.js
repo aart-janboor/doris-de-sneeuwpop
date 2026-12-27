@@ -23,8 +23,8 @@ function bauble(x, y, r, col, pat = 'band', dull = false) {
 function flakes(n, seed, col = '#fff') {
   const r = rng(seed); let o = '';
   for (let i = 0; i < n; i++) {
-    const d = 7 + r() * 9;
-    o += `<circle class="fl" cx="${Math.round(r() * 1100 - 20)}" cy="-12" r="${(3 + r() * 3.5).toFixed(1)}" fill="${col}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(r() * d).toFixed(1)}s"/>`;
+    const d = 10 + r() * 12;
+    o += `<circle class="fl" cx="${Math.round(r() * 1700 - 320)}" cy="-220" r="${(3 + r() * 3.5).toFixed(1)}" fill="${col}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(r() * d).toFixed(1)}s"/>`;
   }
   return `<g pointer-events="none">${o}</g>`;
 }
@@ -40,9 +40,9 @@ const SKY = { day: 'url(#sk)', eve: 'url(#ske)', night: 'url(#skn)' };
 const LAND = { day: ['#C9DDEA', '#F1F5F9', '#C9D6E6'], eve: ['#B4C0DC', '#E6EBF5', '#BFC9DF'], night: ['#9AA6CC', '#DEE4F1', '#B4BEDA'] };
 function outdoor(kind, mid = '', o = {}) {
   const c = LAND[kind];
-  return `<rect width="1100" height="720" fill="${SKY[kind]}"/>` + (o.stars ? stars(o.stars, 11, o.tapStars) : '') + (o.moon ? `<circle cx="960" cy="100" r="90" fill="url(#gl)" opacity=".6"/>` + fx(`<circle cx="960" cy="100" r="42" fill="#FFF3C4"/>`) : '') +
-    fx(`<path d="M-40 440 L0 430 Q200 330 430 395 T820 375 T1100 395 L1140 395 V780 H-40Z" fill="${c[0]}" ${ST}/>`) + mid +
-    fx(`<path d="M-40 475 L0 470 Q280 420 560 455 T1100 440 L1140 438 V780 H-40Z" fill="${c[1]}" ${ST}/>`);
+  return `<rect x="-600" y="-500" width="2300" height="1300" fill="${kind === 'day' ? '#BFD9EE' : kind === 'eve' ? '#8C9AC8' : '#55628F'}"/><rect x="-600" width="2300" height="720" fill="${SKY[kind]}"/>` + (o.stars ? stars(o.stars, 11, o.tapStars) : '') + (o.moon ? `<circle cx="960" cy="100" r="90" fill="url(#gl)" opacity=".6"/>` + fx(`<circle cx="960" cy="100" r="42" fill="#FFF3C4"/>`) : '') +
+    fx(`<path d="M-600 440 L0 430 Q200 330 430 395 T820 375 T1100 395 L1700 395 V1300 H-600Z" fill="${c[0]}" ${ST}/>`) + mid +
+    fx(`<path d="M-600 475 L0 470 Q280 420 560 455 T1100 440 L1700 438 V1300 H-600Z" fill="${c[1]}" ${ST}/>`);
 }
 function house(dx = 0, o = {}) {
   const { body = '#E9A6A0', roof = '#B77B86', door = '#A9C7B7', lit = true, glow = false, wreath = true, id = '' } = o;

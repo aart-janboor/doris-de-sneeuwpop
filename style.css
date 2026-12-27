@@ -1,11 +1,11 @@
 @font-face{font-family:Itim;src:url(itim.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#F4EFE6;overflow:hidden;font-family:Itim,"Comic Sans MS",sans-serif;color:#39425C;user-select:none;-webkit-user-select:none;touch-action:pan-x}
+html,body{margin:0;height:100%;background:#BFD9EE;overflow:hidden;font-family:Itim,"Comic Sans MS",sans-serif;color:#39425C;user-select:none;-webkit-user-select:none;touch-action:pan-x}
 #book{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:none}
 #book::-webkit-scrollbar{display:none}
-.page{flex:0 0 100vw;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center}
-.scene{position:relative;width:min(100vw,calc(100dvh*1100/720));aspect-ratio:1100/720;container-type:inline-size;overflow:hidden;background:#F1F5F9}
-.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.page{flex:0 0 100vw;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;position:relative}
+.scene{position:relative;width:min(100vw,calc(100dvh*1100/720));aspect-ratio:1100/720;container-type:inline-size}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .txt{position:absolute;left:5.1%;top:68%;width:38%;margin:0;font-size:2.64cqw;line-height:1.28}
 .txt.sm{font-size:2.36cqw}
 .txt em{font-style:normal;color:#B5566A}
@@ -21,7 +21,7 @@ html,body{margin:0;height:100%;background:#F4EFE6;overflow:hidden;font-family:It
 .page:not(.active) *{animation-play-state:paused!important}
 .pop,.wig,.spk,.blink,.hop,.shake,.ring,.bob,.tw{transform-box:fill-box;transform-origin:center}
 .fl{animation:fall linear infinite}
-@keyframes fall{from{transform:translate(0,0)}to{transform:translate(34px,790px)}}
+@keyframes fall{from{transform:translate(0,0)}to{transform:translate(40px,1150px)}}
 .shiver{animation:shiver .09s linear infinite alternate}
 @keyframes shiver{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
 .shiver.big{animation-duration:.05s}
