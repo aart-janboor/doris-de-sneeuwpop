@@ -57,7 +57,7 @@ const SCENES = [
     `<g fill="#fff" opacity=".8" class="smoke"><circle cx="700" cy="262" r="10"/><circle cx="672" cy="244" r="14"/><circle cx="638" cy="226" r="18"/></g>` +
     `<g class="shiver tap dz">${doris(790, 640, 1.05, { cold: true, mouth: 'wavy' })}</g><g class="brr hid">${T(600, 170, 100, 'BRRR!', '#fff', `stroke="${LINE}" stroke-width="2"`)}</g>` + robin(1075, 296) + ring(790, 250, 70) + flakes(44, 34),
   text: '‘Brrr-brrr-bibber!’ deed Doris. Wat had Doris het koud! En geen wonder: Doris had helemaal geen kleren aan.',
-  init(sc) { on(sc, '.dz', el => { const b = sc.querySelector('.brr'); b.classList.remove('hid'); again(b, 'pop'); el.classList.add('big'); setTimeout(() => el.classList.remove('big'), 1200); brr(); }); }
+  init(sc) { on(sc, '.dz', el => { const b = sc.querySelector('.brr'); b.classList.remove('hid'); again(b, 'pop'); el.classList.add('big'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('big'), 3400); brr(); }); }
 },
 { // 6 te klein
   alt: 'Lily geeft Doris haar eigen muts en sjaal, maar die zijn veel te klein',
@@ -244,7 +244,7 @@ const coinDrop = (i = 0) => { bell(2093 + i * 180, .5, .08); tone(3136 + i * 120
 const kaching = () => { click(); noise(.12, { f: 3500, q: 3, v: .05, when: .03 }); bell(1976, .5, .1, .08); bell(2637, .9, .11, .17); };
 const shopBell = () => [0, .22, .5].forEach((w, i) => { [[1, 1], [2.4, .4], [3.95, .2], [5.9, .1]].forEach(([m, a]) => tone((i === 1 ? 1568 : 1318) * m, 1.1 / m + .2, 'sine', .09 * a, w)); });
 const chirp = () => [0, .11, .24].forEach((w, i) => { tone(2500 + i * 250, .07, 'sine', .07, w, 3600 + i * 200); tone(3600, .05, 'sine', .04, w + .06, 2800); });
-const brr = safe(() => { // bibberend "brrr": trillende stem, klappertanden en een vlaagje wind
+const brrSynth = safe(() => { // bibberend "brrr": trillende stem, klappertanden en een vlaagje wind
   const dst = out(), t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), trem = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(), env = ac.createGain();
   o.type = 'sawtooth'; o.frequency.setValueAtTime(215, t); o.frequency.linearRampToValueAtTime(150, t + .95);
   f.type = 'lowpass'; f.frequency.value = 700; f.Q.value = 3;
@@ -253,6 +253,17 @@ const brr = safe(() => { // bibberend "brrr": trillende stem, klappertanden en e
   o.connect(f).connect(trem).connect(env).connect(dst); o.start(t); lfo.start(t); o.stop(t + 1.1); lfo.stop(t + 1.1);
   noise(1.3, { f: 400, f2: 900, q: 1.2, v: .07, att: .4 });
   for (let i = 0; i < 9; i++) tone(i % 2 ? 2300 : 1700, .022, 'square', .035, .25 + i * .075);
+});
+
+// opname van Rosa ("brr, brr, bibber"); valt terug op het nagemaakte geluid als laden niet lukt
+let brrBuf = null, brrData = null, brrSrc = null;
+fetch('brr.mp3').then(r => r.arrayBuffer()).then(d => { brrData = d; }).catch(() => { });
+const brr = safe(() => {
+  const dst = out();
+  if (!brrBuf && brrData) { const d = brrData; brrData = null; ac.decodeAudioData(d, buf => { brrBuf = buf; brr(); }, () => brrSynth()); return; }
+  if (!brrBuf) { brrSynth(); return; }
+  if (brrSrc) try { brrSrc.stop(); } catch (e) { }
+  const g = ac.createGain(); g.gain.value = 1; brrSrc = ac.createBufferSource(); brrSrc.buffer = brrBuf; brrSrc.connect(g).connect(dst); brrSrc.start();
 });
 
 SCENES.forEach((s, i) => {
