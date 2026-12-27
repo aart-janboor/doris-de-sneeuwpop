@@ -1,4 +1,4 @@
-// "Doris de sneeuwpop" - bedacht door Roos
+// "Doris de sneeuwpop" - bedacht door Rosa
 const shadow = (x, kind = 'day') => `<ellipse cx="${x - 25}" cy="632" rx="190" ry="18" fill="${LAND[kind][2]}"/>`;
 const room = (wall = '#F7E6D6', floor = '#EBD5BD') => `<rect x="-600" y="-500" width="2300" height="1300" fill="${wall}"/>` + fx(`<path d="M-600 470 H1700 V1300 H-600Z" fill="${floor}" ${ST}/>`) + `<rect x="-616" y="-504" width="2300" height="959" fill="url(#wp)"/><path d="M-600 461 H1700" stroke="#fff" stroke-width="12" opacity=".8"/><path d="M-600 540H1700M-600 620H1700M-600 700H1700M-600 780H1700M-600 860H1700M-260 470V540M1400 470V540M-100 540V620M1250 540V620M-330 620V700M1450 620V700M300 700V780M900 700V780M180 470V540M620 470V540M990 470V540M400 540V620M830 540V620M130 620V700M560 620V700M1010 620V700" stroke="#B79A86" stroke-width="1.6" opacity=".35"/>`;
 const T = (x, y, size, txt, fill = '#B5566A', extra = '', cls = '') => `<text class="svgt ${cls}" x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" ${extra}>${txt}</text>`;
@@ -12,7 +12,7 @@ const SCENES = [
   alt: 'Lily knuffelt sneeuwpop Doris in de sneeuw',
   svg: outdoor('eve', tree(1010, 446, 1.2) + tree(1085, 452, .9), { stars: 14 }) + snowballs([[1000, 656, 24], [1048, 658, 22], [1024, 624, 21]], 'eve') + shadow(760, 'eve') +
     `<g class="tap dz">${doris(760, 638, 1, { eyes: 'blink' })}</g>` + lily(600, 592, 1, { aR: [690, 452] }) + robin(912, 286) + flakes(40, 3),
-  html: `<h1 class="title">Doris de<br>sneeuwpop</h1><p class="sub">Een verhaal van Roos</p><p class="txt">Veeg naar links om te beginnen <svg class="arrow" viewBox="0 0 40 20" style="width:1.4em;vertical-align:-.1em" aria-hidden="true"><path d="M2 10h32M26 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>`,
+  html: `<h1 class="title">Doris de<br>sneeuwpop</h1><p class="sub">Een verhaal van Rosa</p><p class="txt">Veeg naar links om te beginnen <svg class="arrow" viewBox="0 0 40 20" style="width:1.4em;vertical-align:-.1em" aria-hidden="true"><path d="M2 10h32M26 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>`,
   init(sc) { on(sc, '.dz', el => { wave(sc); burst(sc, 760, 250); pling(2); }); }
 },
 { // 1 sneeuwballen
