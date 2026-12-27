@@ -1,5 +1,5 @@
 // "Doris de sneeuwpop" - bedacht door Roos
-const shadow = (x, kind = 'day') => `<ellipse cx="${x - 40}" cy="632" rx="230" ry="20" fill="${LAND[kind][2]}"/>`;
+const shadow = (x, kind = 'day') => `<ellipse cx="${x - 25}" cy="632" rx="190" ry="18" fill="${LAND[kind][2]}"/>`;
 const room = (wall = '#F7E6D6', floor = '#EBD5BD') => `<rect x="-600" y="-500" width="2300" height="1300" fill="${wall}"/>` + fx(`<path d="M-600 470 H1700 V1300 H-600Z" fill="${floor}" ${ST}/>`) + `<rect x="-616" y="-504" width="2300" height="959" fill="url(#wp)"/><path d="M-600 461 H1700" stroke="#fff" stroke-width="12" opacity=".8"/><path d="M-600 540H1700M-600 620H1700M-600 700H1700M-600 780H1700M-600 860H1700M-260 470V540M1400 470V540M-100 540V620M1250 540V620M-330 620V700M1450 620V700M300 700V780M900 700V780M180 470V540M620 470V540M990 470V540M400 540V620M830 540V620M130 620V700M560 620V700M1010 620V700" stroke="#B79A86" stroke-width="1.6" opacity=".35"/>`;
 const T = (x, y, size, txt, fill = '#B5566A', extra = '', cls = '') => `<text class="svgt ${cls}" x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" ${extra}>${txt}</text>`;
 const spark = (x, y, s = 1, d = 0) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="tw" style="animation-delay:-${d}s" d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3Z" fill="#F6D98A"/></g>`;
@@ -10,7 +10,7 @@ const COL = { coat: ['#8FB4DC', '#EBA9C0'], hat: ['#B9A2DB', '#F2CE6B'], scarf: 
 const SCENES = [
 { // 0 kaft
   alt: 'Lily knuffelt sneeuwpop Doris in de sneeuw',
-  svg: outdoor('eve', tree(1010, 446, 1.2) + tree(1085, 452, .9), { stars: 14 }) + snowballs([[948, 652, 24], [996, 654, 22], [972, 620, 21]], 'eve') + shadow(760, 'eve') +
+  svg: outdoor('eve', tree(1010, 446, 1.2) + tree(1085, 452, .9), { stars: 14 }) + snowballs([[1000, 656, 24], [1048, 658, 22], [1024, 624, 21]], 'eve') + shadow(760, 'eve') +
     `<g class="tap dz">${doris(760, 638, 1, { eyes: 'blink' })}</g>` + lily(600, 592, 1, { aR: [690, 452] }) + robin(912, 286) + flakes(40, 3),
   html: `<h1 class="title">Doris de<br>sneeuwpop</h1><p class="sub">Een verhaal van Roos</p><p class="txt">Veeg naar links om te beginnen <svg class="arrow" viewBox="0 0 40 20" style="width:1.4em;vertical-align:-.1em" aria-hidden="true"><path d="M2 10h32M26 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>`,
   init(sc) { on(sc, '.dz', el => { wave(sc); burst(sc, 760, 250); pling(2); }); }
@@ -31,7 +31,7 @@ const SCENES = [
 },
 { // 3 knuffel
   alt: 'Lily knuffelt Doris en Doris lacht terug',
-  svg: garden('day') + snowballs([[948, 652, 24], [996, 654, 22], [972, 620, 21], [1052, 628, 15]]) + shadow(760) + spark(650, 190, 1.3, .3) + spark(868, 176, 1, 1.1) + spark(905, 420, 1.2, 1.7) + spark(690, 120, .9, .8) +
+  svg: garden('day') + snowballs([[1000, 656, 24], [1048, 658, 22], [1024, 624, 21], [934, 680, 15]]) + shadow(760) + spark(650, 190, 1.3, .3) + spark(868, 176, 1, 1.1) + spark(905, 420, 1.2, 1.7) + spark(690, 120, .9, .8) +
     `<g class="tap dz">${doris(760, 638, 1, { eyes: 'blink' })}</g>` + lily(600, 592, 1, { aR: [690, 452] }) + robin(912, 286) + ring(760, 254, 70) + flakes(34, 13),
   text: 'Lily gaf Doris een dikke, warme knuffel. ‘Jij bent de liefste sneeuwpop van de hele wereld!’ fluisterde ze. En toen… lachte Doris terug!',
   init(sc) { on(sc, '.dz', () => { wave(sc); sc.querySelector('.cheeks').classList.remove('hid'); burst(sc, 760, 250, 14); chord(); }); }
@@ -42,9 +42,9 @@ const SCENES = [
     `<g class="shiver tap mini">${doris(770, 396, .42, { cold: true, mouth: 'wavy' })}</g>${robin(885, 344, .7)}${flakes(30, 21)}<g class="brr hid">${T(690, 200, 44, 'Brrr!', '#fff')}</g></g>` +
     fx(`<rect x="600" y="120" width="320" height="280" fill="none" stroke="#fff" stroke-width="14"/><path d="M760 120 V400 M600 260 H920" stroke="#fff" stroke-width="8"/><rect x="582" y="398" width="356" height="18" rx="6" fill="#fff" ${ST}/>` +
       `<path d="M570 100 H640 Q600 250 628 420 H570Z" fill="#E9B7B4" ${ST}/><path d="M950 100 H880 Q920 250 892 420 H950Z" fill="#E9B7B4" ${ST}/><rect x="556" y="92" width="408" height="14" rx="7" fill="${WOOD}"/>`) +
-    `<g class="xmas tap lights">${tree(210, 470, 2.1, { snow: false, col: '#8DBBA2' })}<path transform="translate(210 152) scale(2)" d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3Z" fill="#F2CE6B" ${ST}/>` +
+    `<g class="xmas tap lights on">${tree(210, 470, 2.1, { snow: false, col: '#8DBBA2' })}${star5(210, 150, 24)}` +
     `<path d="M196 196q16 12 30 4M168 268q44 22 86 4M146 318q66 26 130 2M126 396q86 30 170 2M108 452q104 26 206 0" fill="none" stroke="${LINE}" stroke-width="1.3" opacity=".6"/>` +
-    [[200, 200], [222, 202], [176, 274], [210, 280], [246, 274], [156, 324], [192, 334], [232, 334], [268, 324], [138, 404], [176, 416], [214, 418], [252, 414], [286, 404], [122, 458], [166, 468], [212, 470], [256, 466], [300, 458]].map((p, i) => `<circle class="bulb" style="animation-delay:-${(i * .13).toFixed(2)}s" cx="${p[0]}" cy="${p[1]}" r="5" fill="#FFE08A" stroke="${LINE}" stroke-width="1"/>`).join('') +
+    [[200, 200], [222, 202], [176, 274], [210, 280], [246, 274], [156, 324], [192, 334], [232, 334], [268, 324], [138, 404], [176, 416], [214, 418], [252, 414], [286, 404], [122, 458], [166, 468], [212, 470], [256, 466], [300, 458]].map((p, i) => lamp(p[0], p[1], ['#FFD86B', '#FF9E8A', '#A9D6F7', '#F7A8C8'][i % 4], i)).join('') +
     [[226, 236, 12, 0, 'dots'], [186, 300, 13, 1, 'band'], [240, 300, 12, 2, 'zig'], [160, 368, 14, 3, 'dots'], [214, 376, 15, 0, 'zig'], [262, 366, 13, 1, 'stripe'], [140, 432, 15, 2, 'band'], [196, 444, 16, 3, 'stripe'], [250, 440, 15, 0, 'dots'], [292, 432, 13, 1, 'zig']].map(([x, y, r, ci, pt]) => bauble(x, y, r, ['#E0736F', '#F2CE6B', '#8FB4DC', '#EBA9C0'][ci], pt).replace(/v-34/, 'v-3')).join('') + `</g>` +
     fx(`<path d="M166 508H254L246 560H174Z" fill="#CFA882" ${ST}/><path d="M169 522H251M171 536H249M173 549H247M190 508l3 52M210 508v52M230 508l-3 52" stroke="${LINE}" stroke-width="1.3" opacity=".55"/><rect x="60" y="520" width="66" height="48" rx="3" fill="#8FB4DC" ${ST}/><rect x="88" y="520" width="10" height="48" fill="#fff" ${ST}/><path d="M93 520q-16 -16 -20 -3q2 9 20 3q16 -16 20 -3q-2 9 -20 3Z" fill="#fff" ${ST}/><rect x="292" y="532" width="54" height="38" rx="3" fill="#EBA9C0" ${ST}/><rect x="314" y="532" width="9" height="38" fill="#F2CE6B" ${ST}/><path d="M318 532q-14 -14 -18 -3q2 8 18 3q14 -14 18 -3q-2 8 -18 3Z" fill="#F2CE6B" ${ST}/>`) +
     lily(1005, 650, 1, { flip: true, indoor: true, eyes: 'open', mouth: 'o', aR: [672, 462], hold: `<rect x="664" y="430" width="28" height="30" rx="5" fill="#fff" ${ST}/><path d="M671 424 q5 -8 0 -15 M684 424 q5 -8 0 -15" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>` }) + ring(210, 330, 60) + ring(770, 330, 50),
@@ -88,7 +88,8 @@ const SCENES = [
 { // 9 kerstmarkt
   alt: 'Lily sjouwt kerstbomen naar de kraam op de kerstmarkt',
   svg: outdoor('day', tree(70, 440, .9) + tree(160, 446, .7) + fx(`<rect x="850" y="250" width="10" height="230" fill="${WOOD}"/><rect x="1060" y="250" width="10" height="230" fill="${WOOD}"/>` +
-      [0, 1, 2, 3, 4].map(i => `<path d="M${830 + i * 52} 215 h52 v44 a26 14 0 0 1 -52 0Z" fill="${i % 2 ? '#fff' : '#E79A9A'}" ${ST}/>`).join('') + `<rect x="868" y="158" width="184" height="44" rx="8" fill="#FDF3E3" ${ST}/>`) + T(960, 189, 25, 'KERSTBOMEN', INK) + robin(1040, 148)) +
+      [0, 1, 2, 3, 4].map(i => `<path d="M${830 + i * 52} 215 h52 v44 a26 14 0 0 1 -52 0Z" fill="${i % 2 ? '#fff' : '#E79A9A'}" ${ST}/>`).join('') + `<rect x="884" y="196" width="8" height="22" fill="${WOOD}"/><rect x="1028" y="196" width="8" height="22" fill="${WOOD}"/><rect x="842" y="138" width="236" height="64" rx="12" fill="#DDBE9E" ${ST}/><path d="M852 158q50 -6 100 0t116 -2M852 186q60 6 120 0t96 2" fill="none" stroke="#B79A86" stroke-width="1.4" opacity=".6"/><rect x="849" y="145" width="222" height="50" rx="8" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/><path d="M850 142q10 -12 24 -6q14 -10 30 -2q18 -9 34 0q16 -9 34 0q18 -8 32 0q16 -8 30 2q12 -4 20 6q-8 6 -18 3q-12 6 -24 0q-14 7 -28 0q-16 7 -32 0q-16 7 -32 0q-16 6 -30 0q-14 6 -24 0q-10 4 -16 -3Z" fill="#fff" ${ST}/>`) +
+      T(960, 183, 29, 'KERSTBOMEN', '#6B4636', 'letter-spacing="2.5"') + fx(`<path d="M858 196q-14 -6 -12 -20q14 4 12 20ZM860 197q12 -10 26 -4q-10 12 -26 4Z" fill="#8DBBA2" ${ST}/><circle cx="858" cy="198" r="5" fill="#E0736F" ${ST}/><circle cx="866" cy="203" r="4.5" fill="#E0736F" ${ST}/><path d="M1062 196q14 -6 12 -20q-14 4 -12 20ZM1060 197q-12 -10 -26 -4q10 12 26 4Z" fill="#8DBBA2" ${ST}/><circle cx="1062" cy="198" r="5" fill="#E0736F" ${ST}/><circle cx="1054" cy="203" r="4.5" fill="#E0736F" ${ST}/>`) + robin(1010, 122)) +
     bumps('M150 700 q30 -14 60 0 M900 690 q26 -12 52 0') +
     [[620, 280], [700, 260], [780, 240]].map(([x, dx]) => `<g class="ct tap mv" data-dx="${dx}">${tree(x, 520, 1, { snow: false })}</g>`).join('') +
     lily(545, 650, .9, { aR: [676, 470] }) + reward(730, 655, 3) + ring(620, 440, 54) + flakes(30, 89),
@@ -114,9 +115,10 @@ const SCENES = [
 { // 12 naar de winkel
   alt: 'Lily rent door de sneeuw naar de winkel van meneer Wim',
   svg: outdoor('eve', `<circle class="lglow hid fade" cx="560" cy="234" r="95" fill="url(#gl)"/>` + fx(`<rect x="556" y="250" width="8" height="220" fill="${LINE}"/>`) + `<g class="lamp tap">${fx(`<rect class="lf fade" x="543" y="212" width="34" height="42" rx="7" fill="#DDE4F1" ${ST}/><path d="M538 212 h44 l-8 -14 h-28Z" fill="${LINE}"/>`)}<circle cx="560" cy="234" r="40" fill="transparent"/></g>` +
-      fx(`<rect x="620" y="170" width="440" height="310" fill="#E8D5E0" ${ST}/><rect x="604" y="150" width="472" height="26" rx="6" fill="#B77B86" ${ST}/><rect x="668" y="188" width="344" height="46" rx="8" fill="#FDF3E3" ${ST}/>` +
+      fx(`<rect x="620" y="170" width="440" height="310" fill="#E8D5E0" ${ST}/><rect x="604" y="150" width="472" height="26" rx="6" fill="#B77B86" ${ST}/><path d="M656 240V200Q656 186 670 186H752Q840 118 928 186H1010Q1024 186 1024 200V240Z" fill="#FDF3E3" ${ST}/><path d="M664 233V202Q664 194 672 194H756Q840 130 924 194H1008Q1016 194 1016 202V233Z" fill="none" stroke="#B5566A" stroke-width="1.6" opacity=".6"/>` +
         [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${640 + i * 50} 244 h50 v22 a25 12 0 0 1 -50 0Z" fill="${i % 2 ? '#fff' : '#9CB8D6'}" ${ST}/>`).join('') +
-        `<rect x="650" y="296" width="212" height="150" rx="4" fill="#FBE3A4" ${ST}/><rect x="900" y="296" width="110" height="190" fill="#FBE3A4" ${ST}/>`) + T(840, 221, 27, 'WIM’S WINTERWINKEL', INK) +
+        `<rect x="650" y="296" width="212" height="150" rx="4" fill="#FBE3A4" ${ST}/><rect x="900" y="296" width="110" height="190" fill="#FBE3A4" ${ST}/>`) + `<path d="M664 190Q670 180 684 184Q700 176 718 184Q736 178 752 184Q840 114 928 184Q946 178 962 184Q982 176 998 184Q1012 180 1018 190" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>` + T(840, 186, 30, 'Wim’s', '#B5566A') + T(840, 226, 31, 'WINTERWINKEL', INK, 'letter-spacing="3"') +
+      [[690, 214], [990, 214]].map(([x, y]) => `<path d="M${x} ${y - 13}v26M${x - 11} ${y - 6.5}l22 13M${x - 11} ${y + 6.5}l22 -13M${x - 4} ${y - 11}l4 4l4 -4M${x - 4} ${y + 11}l4 -4l4 4" fill="none" stroke="#8FB4DC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`).join('') +
       item('coat', '#8FB4DC', 712, 376, .72) + item('hat', '#B9A2DB', 806, 348, .55) + item('scarf', '#E0736F', 806, 406, .5) +
       `<g class="door tap" style="transform-origin:900px 390px">${fx(`<rect x="900" y="296" width="110" height="190" fill="#9CB8D6" ${ST}/><rect x="918" y="314" width="74" height="70" rx="4" fill="#DCEBF5" ${ST}/><circle cx="996" cy="404" r="5" fill="#F2CE6B"/>`)}</g><g class="bell">${fx(`<path d="M946 290 q9 -22 18 0Z" fill="#F2CE6B" ${ST}/>`)}</g>` + robin(1030, 138), { stars: 10 }) +
     bumps('M150 700 q30 -14 60 0 M930 690 q26 -12 52 0', 'eve') + `<g class="walk">${lily(600, 655, .95, { aR: [688, 468] })}</g>` + ring(955, 380, 50) + flakes(40, 233),
@@ -159,7 +161,7 @@ const SCENES = [
 },
 { // 16 slot
   alt: 'Doris, warm aangekleed, geeft Lily een sneeuwknuffel onder de sterren',
-  svg: garden('night', { stars: 24, tapStars: true, moon: true }) + snowballs([[948, 652, 24], [996, 654, 22], [972, 620, 21]], 'night') + shadow(760, 'night') +
+  svg: garden('night', { stars: 24, tapStars: true, moon: true }) + snowballs([[1000, 656, 24], [1048, 658, 22], [1024, 624, 21]], 'night') + shadow(760, 'night') +
     `<g class="tap dz">${doris(760, 638, 1, { eyes: 'blink', wear: 'all', cheeks: true })}</g>` + lily(600, 592, 1, { aR: [690, 452] }) + robin(1075, 296) + flakes(44, 610),
   text: '‘Dank je wel, lieve Lily,’ zei Doris. ‘Nu heb ik het heerlijk warm.’ En Doris gaf Lily de dikste, zachtste sneeuwknuffel van de hele wereld. <em>Einde</em>',
   init(sc) { on(sc, '.dz', () => { wave(sc); burst(sc, 760, 250, 16); chord(); }); let n = 0; on(sc, '.star', (el, e) => { const p = pt(sc, e); burst(sc, p.x, p.y, 6); pling(n++ % 8); }); }

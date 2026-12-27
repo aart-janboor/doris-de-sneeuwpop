@@ -20,6 +20,12 @@ function bauble(x, y, r, col, pat = 'band', dull = false) {
     `<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r - 1.5}"/></clipPath><g class="bp fade${h}" clip-path="url(#${id})" fill="none" stroke="#fff" stroke-width="${r * .09}" stroke-linecap="round" opacity=".9">${p}</g>` +
     `<g clip-path="url(#${id})">${cres(x, y, r, .28)}</g><path class="sh fade${h}" d="M${x - r * .62} ${y - r * .1}a${r * .62} ${r * .62} 0 0 1 ${r * .5} ${-r * .55}a${r * .8} ${r * .8} 0 0 0 ${-r * .5} ${r * .55}Z" fill="#fff" opacity=".85"/>`;
 }
+function star5(x, y, r) {
+  const pts = (rr, k) => Array.from({ length: 10 }, (_, i) => `${(x + Math.sin(i * Math.PI / 5) * (i % 2 ? rr * k : rr)).toFixed(1)},${(y - Math.cos(i * Math.PI / 5) * (i % 2 ? rr * k : rr)).toFixed(1)}`).join(' ');
+  return `<circle class="tw" cx="${x}" cy="${y}" r="${r * 2.4}" fill="url(#gl)"/><path d="M${x} ${y - r * 1.9}v${-r * .5}M${x - r * 1.7} ${y - r * .9}l${-r * .45} ${-r * .3}M${x + r * 1.7} ${y - r * .9}l${r * .45} ${-r * .3}M${x - r * 1.5} ${y + r * 1.2}l${-r * .4} ${r * .35}M${x + r * 1.5} ${y + r * 1.2}l${r * .4} ${r * .35}" stroke="#F2CE6B" stroke-width="3" stroke-linecap="round"/>` +
+    fx(`<polygon points="${pts(r, .48)}" fill="#F2CE6B" stroke="#C9973A" stroke-width="2" stroke-linejoin="round"/>`) + `<polygon points="${pts(r * .5, .5)}" fill="#FFF3C4"/>`;
+}
+const lamp = (x, y, col, i) => `<g class="bulb" style="animation-delay:-${(i * .17).toFixed(2)}s"><circle class="gl" cx="${x}" cy="${y + 3}" r="17" fill="url(#gl)"/><rect x="${x - 2.5}" y="${y - 7}" width="5" height="5" rx="1" fill="${LINE}"/><path d="M${x - 5.5} ${y + 2}a5.5 5.5 0 0 1 11 0q0 6 -5.5 9q-5.5 -3 -5.5 -9Z" fill="${col}" stroke="${LINE}" stroke-width="1.2"/><circle cx="${x - 2}" cy="${y + 1}" r="1.5" fill="#fff" opacity=".9"/></g>`;
 function flakes(n, seed, col = '#fff') {
   const r = rng(seed); let o = '';
   for (let i = 0; i < n; i++) {
@@ -49,12 +55,12 @@ function house(dx = 0, o = {}) {
   return `<g transform="translate(${dx} 0)">` + (glow ? `<circle cx="247" cy="363" r="120" fill="url(#gl)"/>` : '') + fx(
     `<rect x="268" y="212" width="26" height="60" fill="${roof}"/><rect x="110" y="290" width="200" height="175" fill="${body}" ${ST}/>` +
     `<polygon points="86,298 210,196 334,298" fill="${roof}" ${ST}/><path d="M86 298 L210 196 L334 298 L318 300 L210 214 L102 300Z" fill="#fff"/>` +
-    `<rect x="262" y="204" width="38" height="12" rx="6" fill="#fff"/><path d="M150 262q8 7 16 0q8 7 16 0M222 256q8 7 16 0q8 7 16 0M186 232q8 7 16 0q8 7 16 0M126 284q8 7 16 0M262 282q8 7 16 0M196 276q8 7 16 0" fill="none" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>` +
+    `<rect x="262" y="204" width="38" height="12" rx="6" fill="#fff"/><clipPath id="rf${_uid}"><polygon points="98,297 210,205 322,297"/></clipPath><path clip-path="url(#rf${_uid++})" d="M86 238q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0M95 256q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0M86 274q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0M95 292q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0q9 8 18 0" fill="none" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>` +
     `<path d="M120 318h14M126 326h14M286 420h14M280 428h14M120 440h14M290 312h12M196 440h14M204 448h14" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round"/>` +
     `<path d="M135 465V385a26 26 0 0 1 52 0V465Z" fill="${door}" ${ST}/><path d="M143 458V388a18 18 0 0 1 36 0V458Z" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/><circle cx="177" cy="420" r="4" fill="#FBE3A4" ${ST}/>` +
     `<rect class="win fade" x="212" y="332" width="70" height="62" rx="4" fill="${lit ? '#FBE3A4' : '#AEBBD6'}"/><path d="M214 334h30q-2 26 -30 34ZM280 334h-30q2 26 30 34Z" fill="#fff" opacity=".6"/><path d="M247 332V394M212 363H282" stroke="${body}" stroke-width="5"/><rect x="212" y="332" width="70" height="62" rx="4" fill="none" ${ST}/><rect x="206" y="394" width="82" height="8" rx="3" fill="#fff" ${ST}/>` +
     (wreath ? `<circle cx="161" cy="328" r="15" fill="none" stroke="#9CC3AE" stroke-width="8"/><path d="M146 322l4 3M172 318l-3 4M150 340l3 -3M175 336l-4 -1" stroke="#7FAF98" stroke-width="2.5" stroke-linecap="round"/><circle cx="153" cy="344" r="3.5" fill="#E0736F"/><circle cx="161" cy="347" r="4" fill="#E0736F"/><circle cx="169" cy="344" r="3.5" fill="#E0736F"/>` : '')) +
-    `<g fill="#fff" opacity=".85" class="smoke"><circle cx="284" cy="186" r="11"/><circle cx="298" cy="160" r="15"/><circle cx="322" cy="128" r="19"/></g></g>`;
+    [[282, 190, 9, 0], [296, 164, 13, 1.2], [322, 130, 18, 2.4], [356, 92, 23, 3.6]].map(([x, y, r, dl], i) => { const cs = [[0, 0, r], [-r * .75, r * .25, r * .62], [r * .8, r * .2, r * .66], [r * .15, -r * .55, r * .6]]; return `<g class="smoke" style="animation-delay:-${dl}s" opacity="${(.95 - i * .13).toFixed(2)}">${cs.map(([a, b2, c]) => `<circle cx="${x + a}" cy="${y + b2}" r="${c}" fill="#fff" stroke="${LINE}" stroke-width="3" stroke-opacity=".45"/>`).join('')}${cs.map(([a, b2, c]) => `<circle cx="${x + a}" cy="${y + b2}" r="${c}" fill="#fff"/>`).join('')}<path d="M${x - r * .5} ${y + r * .2}q${r * .4} ${r * .35} ${r * .9} 0" fill="none" stroke="#C9D6E6" stroke-width="2" stroke-linecap="round"/></g>`; }).join('') + `</g>`;
 }
 function tree(x, y, s, o = {}) {
   const t = (a, b) => `${Math.round(x + a * s)},${Math.round(y + b * s)}`;
@@ -121,6 +127,7 @@ function lily(x, y, s, o = {}) {
   return at(x, y, s, fx(d), 600, 592, flip);
 }
 
+const mitt = (x, y, rot, flip) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip ? -1.35 : 1.35} 1.35)"><ellipse cx="-17" cy="3" rx="7" ry="11" transform="rotate(-25 -17 3)" fill="var(--mit)" ${ST}/><path d="M-15 16V-8a15 15 0 0 1 30 0V16Z" fill="var(--mit)" ${ST}/><path d="M-12.9 -1l4.3 -6l4.3 6l4.3 -6l4.3 6l4.3 -6l4.3 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="M-9 6h.1M-3 6h.1M3 6h.1M9 6h.1M-6 -15h.1M0 -17h.1M6 -15h.1" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><rect x="-17" y="13" width="34" height="12" rx="5" fill="#fff" ${ST}/><path d="M-10 16v6M-3.5 16v6M3.5 16v6M10 16v6" stroke="${LINE}" stroke-width="1.2" opacity=".5" stroke-linecap="round"/></g>`;
 // ---- Doris ---- (oorsprong: onderkant midden)
 function doris(x, y, s, o = {}) {
   const { eyes = 'open', mouth = 'smile', cold = false, wear = 'none', tiny = false, cheeks = false, parts = false } = o;
@@ -130,8 +137,8 @@ function doris(x, y, s, o = {}) {
   const stick = `stroke="${WOOD}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
   let d = `<g${pc(4)}><path d="M690 366 Q660 354 636 330 M656 348 l-18 3 M648 340 l-3 -17 M672 358 l-2 -12" ${stick}/>` +
     `<g class="armR" style="transform-origin:832px 356px"><path d="M832 356 Q880 332 914 300 M894 318 l23 3 M900 312 l1 -23 M866 340 l12 5" ${stick}/>` +
-    (wear !== 'none' ? `<g class="cl cl-mit${hidc}"><circle cx="900" cy="290" r="9" fill="var(--mit)" ${ST}/><circle cx="918" cy="296" r="20" fill="var(--mit)" ${ST}/><path d="M902 308q14 8 28 -2" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>` : '') + `</g>` +
-    (wear !== 'none' ? `<g class="cl cl-mit${hidc}"><circle cx="650" cy="318" r="9" fill="var(--mit)" ${ST}/><circle cx="632" cy="326" r="20" fill="var(--mit)" ${ST}/><path d="M620 340q14 8 28 -4" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>` : '') + `</g>`;
+    (wear !== 'none' ? `<g class="cl cl-mit${hidc}">${mitt(921, 295, 56, false)}</g>` : '') + `</g>` +
+    (wear !== 'none' ? `<g class="cl cl-mit${hidc}">${mitt(629, 326, -56, true)}</g>` : '') + `</g>`;
   for (const [cx, cy, r] of [[760, 522, 116], [760, 372, 84], [760, 254, 60]]) d += fx(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${body}" ${ST}/>${cres(cx, cy, r - 1, cold ? .34 : .22)}`);
   d += `<g${pc(3)}>${[335, 372, 409].map(v => `<circle cx="748" cy="${v}" r="6.5" fill="${INK}"/><circle cx="746" cy="${v - 2}" r="1.8" fill="#fff" opacity=".8"/>`).join('')}</g>`;
   d += `<g${pc(0, eyes === 'blink' ? 'blink' : '')}><circle cx="738" cy="242" r="7" fill="${INK}"/><circle cx="780" cy="242" r="7" fill="${INK}"/><circle cx="735.8" cy="239.6" r="2.2" fill="#fff"/><circle cx="777.8" cy="239.6" r="2.2" fill="#fff"/></g>`;

@@ -62,8 +62,11 @@ html,body{margin:0;height:100%;background:#BFD9EE;overflow:hidden;font-family:It
 .arrow{animation:arrow 1s ease-in-out infinite alternate}
 @keyframes arrow{to{transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.fl,.shiver,.bob,.walk,.blink,.tw,.smoke,.ring,.arrow,.glow{animation:none}}
-.lights .bulb{opacity:.5;transform-box:fill-box;transform-origin:center}
-.lights.on .bulb{opacity:1;animation:tw .7s ease-in-out infinite alternate}
+.lights .bulb{transform-box:fill-box;transform-origin:center}
+.lights:not(.on) .bulb{filter:saturate(.35) brightness(.95)}
+.lights:not(.on) .gl{opacity:0}
+.lights.on .bulb{animation:lamp 1.1s ease-in-out infinite alternate}
+@keyframes lamp{from{opacity:.7}to{opacity:1}}
 .it{transition:opacity .3s}.it.picked{opacity:.28}
 .door{transition:transform .5s}.door.open{transform:scaleX(.16)}
 .drawer{transition:transform .3s}.drawer.open{transform:translateY(18px)}
